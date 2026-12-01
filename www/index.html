@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ফল ও ফুল কুইজ – ২০ লেভেল</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;background:#1b2a6b}
+body{font-family:'Hind Siliguri','Noto Sans Bengali',system-ui,sans-serif;font-weight:700;color:#fff}
+#scn{position:fixed;inset:0;overflow:hidden}
+#scn.night:before{content:"";position:absolute;inset:0;background-image:radial-gradient(2px 2px at 20px 30px,#fff,transparent),radial-gradient(1.5px 1.5px at 90px 80px,#ffe9a8,transparent),radial-gradient(2px 2px at 150px 20px,#fff,transparent),radial-gradient(1.5px 1.5px at 60px 140px,#cfe,transparent);background-size:170px 170px;animation:tw 3s infinite alternate}
+@keyframes tw{from{opacity:.4}to{opacity:1}}
+.sun{position:absolute;top:9vh;right:9vw;font-size:64px;filter:drop-shadow(0 0 26px rgba(255,235,120,.95));animation:sf 6s ease-in-out infinite alternate}
+@keyframes sf{to{transform:translateY(14px) scale(1.08)}}
+.hl{position:absolute;bottom:0;left:-30%;width:160%;border-radius:50% 50% 0 0/100% 100% 0 0}
+.gr{position:absolute;bottom:1.5vh;left:0;right:0;display:flex;justify-content:space-around;font-size:clamp(26px,8vw,40px);filter:drop-shadow(0 4px 3px rgba(0,0,0,.3))}
+.gr span{display:inline-block;transform-origin:50% 100%;animation:sw 3.5s ease-in-out infinite alternate}
+@keyframes sw{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+.pt{position:absolute;pointer-events:none}
+.dr{animation:dr linear infinite}
+@keyframes dr{0%{transform:translate(0,-8vh) rotate(0)}50%{transform:translate(30px,50vh) rotate(180deg)}100%{transform:translate(-10px,108vh) rotate(360deg)}}
+.fy{animation:fy linear infinite}
+@keyframes fy{0%{transform:translate(-12vw,0)}25%{transform:translate(25vw,-18px)}50%{transform:translate(55vw,10px)}75%{transform:translate(85vw,-14px)}100%{transform:translate(115vw,0)}}
+.cd{font-size:58px;opacity:.85}.night .cd{opacity:.25}
+#app{position:relative;z-index:2;height:100%;max-width:480px;margin:0 auto;display:flex;flex-direction:column;gap:8px;padding:calc(env(safe-area-inset-top,0px) + 8px) 12px calc(env(safe-area-inset-bottom,0px) + 8px)}
+.glass{background:rgba(24,18,76,.52);border:1px solid rgba(255,255,255,.32);box-shadow:0 8px 28px rgba(0,0,0,.3);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:22px}
+.top{display:flex;gap:5px;align-items:center}
+.chip{font:inherit;color:#fff;border:1px solid rgba(255,255,255,.32);padding:6px 10px;border-radius:30px;font-size:clamp(12px,3.7vw,15px);background:rgba(24,18,76,.55);backdrop-filter:blur(10px);white-space:nowrap}
+button.chip{cursor:pointer}
+#mid{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;text-align:center}
+#stc{color:#ffd84a}
+#mapv,#game{flex:1;min-height:0;flex-direction:column;gap:8px}
+#mapv{display:flex}#game{display:none;padding-bottom:clamp(40px,12vh,100px)}
+#mt{margin:2px 0;text-align:center;font-size:22px;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+#grid{flex:1;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(5,1fr);gap:8px;min-height:0}
+.lb{font:inherit;color:#fff;border:0;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;background:linear-gradient(#ffa63d,#ff7a12);box-shadow:0 5px 0 #b9500a,0 8px 14px rgba(0,0,0,.3);transition:.08s;padding:2px}
+.lb:active{transform:translateY(4px);box-shadow:0 1px 0 #b9500a}
+.lb.lk{background:linear-gradient(#8d8aa8,#6c6988);box-shadow:0 5px 0 #4a4863;opacity:.8}
+.lb.nx{animation:pu 1.2s infinite}
+@keyframes pu{50%{transform:scale(1.08)}}
+.le{font-size:clamp(22px,7vw,32px);line-height:1;filter:drop-shadow(0 3px 3px rgba(0,0,0,.4))}
+.lb b{font-size:16px}.lb small{font-size:10px;letter-spacing:-1px}
+#row{position:relative;display:flex;justify-content:space-between;padding:22px 8px 6px}
+.it{font-size:clamp(16px,5vw,24px);line-height:1;filter:grayscale(.8) opacity(.5);transition:filter .5s;animation:fl 3s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes fl{50%{transform:translateY(-6px)}}
+.it.done{filter:drop-shadow(0 0 8px #7dff9b)}
+.it.cur{filter:drop-shadow(0 0 10px #ffd84a);font-size:clamp(20px,6.2vw,30px)}
+#bee{position:absolute;top:-2px;left:0;font-size:22px;transition:transform .9s cubic-bezier(.5,0,.3,1);z-index:3}
+#bee i{display:block;font-style:normal;animation:bob .5s infinite alternate}
+@keyframes bob{to{transform:translateY(-5px) rotate(8deg)}}
+#card{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;padding:10px;gap:6px;transition:box-shadow .4s}
+#card.ok{box-shadow:0 0 0 3px #3ddc84,0 0 36px rgba(61,220,132,.7)}
+#bigw{position:relative;width:clamp(90px,20vh,140px);height:clamp(90px,20vh,140px);display:flex;align-items:center;justify-content:center}
+#bigw:before{content:"";position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle,rgba(255,240,170,.55),transparent 70%);animation:gl 2.5s ease-in-out infinite alternate}
+@keyframes gl{to{transform:scale(1.25);opacity:.6}}
+#bigw i{position:absolute;font-style:normal;font-size:20px;animation:tw 1.2s infinite alternate}
+.s1{top:2px;right:6px}.s2{bottom:8px;left:4px;animation-delay:.6s!important}
+#big{font-size:clamp(54px,13vh,92px);line-height:1;filter:drop-shadow(0 10px 7px rgba(0,0,0,.5)) drop-shadow(0 0 16px rgba(255,235,150,.6))}
+.a0{animation:fl2 2.6s ease-in-out infinite}.a1{animation:sw2 2.4s ease-in-out infinite}.a2{animation:pz 1.8s ease-in-out infinite}.a3{animation:bn 1.3s ease-in-out infinite}.a4{animation:wo 3s ease-in-out infinite}
+@keyframes fl2{50%{transform:translateY(-14px)}}
+@keyframes sw2{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+@keyframes pz{50%{transform:scale(1.15)}}
+@keyframes bn{0%,100%{transform:translateY(0) scale(1.05,.92)}40%{transform:translateY(-22px) scale(.95,1.06)}}
+@keyframes wo{0%,100%{transform:rotate(-6deg) scale(1)}25%{transform:rotate(8deg) scale(1.1)}75%{transform:rotate(-8deg) scale(1.05)}}
+#big.yay{animation:yay .9s}
+@keyframes yay{30%{transform:translateY(-45px) rotate(180deg) scale(1.3)}65%{transform:rotate(360deg) scale(1.2)}}
+#big.no{animation:no .5s}
+@keyframes no{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+#qt{font-size:clamp(18px,5.4vw,25px);text-align:center;line-height:1.3}
+#opts{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.opt{font:inherit;font-size:clamp(17px,5vw,22px);color:#fff;min-height:clamp(52px,9vh,76px);border:0;border-radius:18px;cursor:pointer;background:linear-gradient(#ffa63d,#ff7a12);box-shadow:0 6px 0 #b9500a,0 10px 16px rgba(0,0,0,.3);transition:transform .08s,box-shadow .08s;padding:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.opt:active{transform:translateY(5px);box-shadow:0 1px 0 #b9500a}
+.opt.right{background:linear-gradient(#52e88e,#1fb85c);box-shadow:0 6px 0 #11823f,0 0 24px #3ddc84}
+.opt.dim{opacity:.45}.opt:disabled{cursor:default}
+.oe{font-size:clamp(34px,8.5vh,46px);display:block;animation:fl 2.4s ease-in-out infinite;filter:drop-shadow(0 4px 3px rgba(0,0,0,.4))}
+.opt small{font-size:13px}
+.slide{animation:sl .45s}
+@keyframes sl{from{transform:translateX(40px);opacity:0}}
+#alien{position:absolute;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);padding:12px;transform:translateY(135%);transition:transform .5s cubic-bezier(.3,1.3,.5,1);z-index:6;background:rgba(40,20,90,.85)}
+#alien.show{transform:none}
+.arow{display:flex;gap:12px;align-items:center}
+.al{position:relative;flex:none;width:72px;height:72px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#b6ff7a,#4cc93a 70%);box-shadow:0 6px 12px rgba(0,0,0,.4),inset -5px -6px 10px rgba(0,80,0,.35)}
+.al:before,.al:after{content:"";position:absolute;top:19px;width:20px;height:24px;border-radius:50%;background:#fff;box-shadow:inset 0 -7px 0 3px #222}
+.al:before{left:11px}.al:after{right:11px}
+.al b{position:absolute;left:23px;bottom:11px;width:26px;height:13px;border-radius:0 0 26px 26px;background:#8b1d3a}
+.al s{position:absolute;right:-16px;top:6px;font-size:26px;text-decoration:none;transform-origin:70% 90%;animation:wv .6s infinite alternate}
+@keyframes wv{to{transform:rotate(30deg)}}
+.bub{flex:1;background:#fff;color:#2a1560;border-radius:16px;padding:10px 12px;font-size:clamp(15px,4.2vw,18px);line-height:1.35;position:relative}
+.bub:before{content:"";position:absolute;left:-8px;top:24px;border:8px solid transparent;border-right-color:#fff;border-left:0}
+.go{font:inherit;font-size:19px;color:#fff;width:100%;margin-top:10px;padding:11px;border:0;border-radius:16px;background:linear-gradient(#ffa63d,#ff7a12);box-shadow:0 6px 0 #b9500a;cursor:pointer;transition:.08s}
+.go.sec{background:linear-gradient(#7a74d6,#5650b8);box-shadow:0 6px 0 #37328a}
+.go:active{transform:translateY(5px);box-shadow:0 1px 0 #b9500a}
+#ov{position:absolute;inset:0;z-index:8;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(10,5,40,.45);backdrop-filter:blur(5px)}
+#ov.show{display:flex}
+.box{padding:20px 16px;text-align:center;width:100%;animation:pp .5s}
+@keyframes pp{from{transform:scale(.5);opacity:0}}
+.h1{font-size:clamp(28px,9vw,40px);color:#ffd84a;text-shadow:0 0 18px rgba(255,216,74,.7)}
+.tro{font-size:80px;filter:drop-shadow(0 8px 8px rgba(0,0,0,.4)) drop-shadow(0 0 24px #ffd84a);animation:pp .7s}
+.st span{font-size:50px;display:inline-block;filter:grayscale(1) opacity(.4)}
+.st span.on{filter:drop-shadow(0 0 12px #ffd84a);animation:pp .6s backwards}
+.box p{font-size:19px;line-height:1.4;margin:6px 0}
+#toast{position:absolute;top:96px;left:50%;transform:translateX(-50%);z-index:7;padding:8px 18px;font-size:18px;white-space:nowrap;opacity:0;pointer-events:none}
+.cf{position:fixed;top:-20px;width:10px;height:14px;z-index:20;pointer-events:none;border-radius:2px}
+.fs{position:fixed;z-index:30;font-size:28px;pointer-events:none}
+@media(max-height:620px){.al{width:54px;height:54px}.al:before,.al:after{top:14px;width:14px;height:17px}.al:before{left:8px}.al:after{right:8px}.al b{left:16px;bottom:8px;width:22px}}
+</style></head>
+<body>
+<div id="scn"></div>
+<div id="app">
+ <div class="top"><button class="chip" id="home">🏠</button><div class="chip" id="mid"></div><div class="chip" id="stc">⭐ <span id="n">0</span></div><button class="chip" id="snd">🔊</button><button class="chip" id="lang"></button></div>
+ <div id="mapv"><h2 id="mt"></h2><div id="grid"></div></div>
+ <div id="game">
+  <div id="row" class="glass"><div id="bee"><i>🐝</i></div></div>
+  <div id="card" class="glass"><div id="bigw"><i class="s1">✨</i><i class="s2">✨</i><div id="big"></div></div><div id="qt"></div><div id="opts"></div></div>
+ </div>
+ <div id="alien" class="glass"><div class="arow"><div class="al"><b></b><s>👋</s></div><div class="bub" id="say"></div></div><button class="go" id="nx"></button></div>
+ <div id="ov"><div class="box glass" id="obox"></div></div>
+ <div id="toast" class="glass"></div>
+</div>
+<script>
+// [emoji, bn, en, f=fruit / w=flower] easy -> hard
+const I=[['🍎','আপেল','Apple','f'],['🍌','কলা','Banana','f'],['🌹','গোলাপ','Rose','w'],['🌻','সূর্যমুখী','Sunflower','w'],['🍉','তরমুজ','Watermelon','f'],['🍇','আঙুর','Grapes','f'],['🍊','কমলা','Orange','f'],['🥥','নারকেল','Coconut','f'],['🍍','আনারস','Pineapple','f'],['🍓','স্ট্রবেরি','Strawberry','f'],['🌷','টিউলিপ','Tulip','w'],['🥭','আম','Mango','f'],['🍋','লেবু','Lemon','f'],['🌸','চেরি ফুল','Cherry blossom','w'],['🌺','জবা','Hibiscus','w'],['🍒','চেরি','Cherry','f'],['🍑','পিচ','Peach','f'],['🍐','নাশপাতি','Pear','f'],['🌼','ডেইজি','Daisy','w'],['🪷','পদ্ম','Lotus','w'],['🥝','কিউই','Kiwi','f'],['🍈','খরমুজ','Melon','f'],['🥑','অ্যাভোকাডো','Avocado','f'],['💐','ফুলের তোড়া','Bouquet','w']];
+// facts: emoji, question, correct answer first, then 3 wrong ("bn|en")
+const F=[
+['🌿','বাংলাদেশের জাতীয় ফুল কোনটি?|Which is the national flower of Bangladesh?','শাপলা|Water lily','গোলাপ|Rose','সূর্যমুখী|Sunflower','জবা|Hibiscus'],
+['🌳','বাংলাদেশের জাতীয় ফল কোনটি?|Which is the national fruit of Bangladesh?','কাঁঠাল|Jackfruit','আম|Mango','লিচু|Lychee','কলা|Banana'],
+['🐝','মৌমাছি ফুল থেকে কী নিয়ে মধু বানায়?|What do bees take from flowers to make honey?','ফুলের মিষ্টি রস|Sweet nectar','মাটি|Soil','পাতা|Leaves','পানি|Water'],
+['🔴','কোন ফলের ভেতরে ছোট ছোট লাল দানা থাকে?|Which fruit has tiny red seeds inside?','ডালিম|Pomegranate','কলা|Banana','আনারস|Pineapple','নারকেল|Coconut'],
+['👑','কোন ফলকে ফলের রাজা বলা হয়?|Which fruit is called the king of fruits?','আম|Mango','লেবু|Lemon','আঙুর|Grapes','পেয়ারা|Guava'],
+['🌳','আপেল কীসে ধরে?|Where do apples grow?','গাছে|On trees','মাটির নিচে|Under the soil','সাগরের নিচে|Under the sea','ঘরের ছাদে|On a roof'],
+['💦','কোন ফলে সবচেয়ে বেশি পানি থাকে?|Which fruit has the most water?','তরমুজ|Watermelon','আম|Mango','কলা|Banana','আপেল|Apple'],
+['😖','কোন ফল খুব টক?|Which fruit is very sour?','লেবু|Lemon','কলা|Banana','তরমুজ|Watermelon','পাকা আম|Ripe mango'],
+['👑','কোন ফলের মাথায় পাতার মুকুট থাকে?|Which fruit has a crown of leaves on top?','আনারস|Pineapple','আপেল|Apple','কলা|Banana','আঙুর|Grapes'],
+['🌼','গাছের কোন অংশ থেকে ফল হয়?|Which part of a plant grows into a fruit?','ফুল|Flower','শিকড়|Root','মাটি|Soil','পাথর|Stone'],
+['🍇','কোন ফল শুকিয়ে কিশমিশ হয়?|Which fruit is dried to make raisins?','আঙুর|Grapes','আম|Mango','কলা|Banana','তরমুজ|Watermelon'],
+['🥥','কোন ফলের শক্ত খোসার ভেতরে মিষ্টি পানি থাকে?|Which fruit has sweet water inside a hard shell?','নারকেল|Coconut','আপেল|Apple','আঙুর|Grapes','কমলা|Orange'],
+['🐘','নিচের কোনটি সবচেয়ে বড় ফল?|Which is the biggest fruit here?','কাঁঠাল|Jackfruit','লিচু|Lychee','চেরি|Cherry','আঙুর|Grapes'],
+['🔍','কোন ফলের দানা খোসার বাইরে থাকে?|Which fruit has seeds on the outside?','স্ট্রবেরি|Strawberry','আপেল|Apple','কলা|Banana','আম|Mango'],
+['☀️','গাছ বড় হতে কী লাগে?|What do plants need to grow?','রোদ আর পানি|Sunlight and water','শুধু চকলেট|Only chocolate','শুধু অন্ধকার|Only darkness','শুধু খেলনা|Only toys'],
+['🗾','জাপানে বসন্তে কোন গোলাপি ফুল ফোটে?|Which pink flower blooms in Japan in spring?','চেরি ফুল|Cherry blossom','জবা|Hibiscus','গাঁদা|Marigold','সূর্যমুখী|Sunflower'],
+['🐒','কোন প্রাণী কলা খেতে খুব ভালোবাসে?|Which animal loves bananas?','বানর|Monkey','হাঙর|Shark','বাঘ|Tiger','ঈগল|Eagle'],
+['👨‍⚕️','ইংরেজি প্রবাদে রোজ কোন ফল খেলে ডাক্তার দূরে থাকে?|In the old saying, which fruit a day keeps the doctor away?','আপেল|Apple','লেবু|Lemon','আনারস|Pineapple','তরমুজ|Watermelon'],
+['💐','এক গুচ্ছ ফুলকে কী বলে?|What do we call a bunch of flowers?','তোড়া|Bouquet','জুতা|Shoe','বই|Book','মেঘ|Cloud'],
+['🟠','কোন ফলের নাম একটা রঙেরও নাম?|Which fruit has the same name as a colour?','কমলা|Orange','আপেল|Apple','কলা|Banana','আম|Mango'],
+['🪷','শাপলা কোথায় ফোটে?|Where does the water lily bloom?','পানিতে|On water','মরুভূমিতে|In a desert','বরফের ওপর|On ice','পাহাড়ের চূড়ায়|On a mountain top'],
+['🦋','এক ফুল থেকে আরেক ফুলে পরাগ বয়ে নিতে কে সাহায্য করে?|Who helps carry pollen from flower to flower?','মৌমাছি|Bees','মাছ|Fish','পাথর|Stones','চাঁদ|The moon']
+];
+// scenes: name bn, en, sky top, sky bottom, sky object, hills, ground emoji, particle
+const S=[
+['রোদেলা মাঠ','Sunny Meadow','#3fb6f5','#d4f3ff','☀️',['#7edc78','#58c466','#37a64f'],'🌼🌷🌳🌼','🦋'],
+['গোলাপ বাগান','Rose Garden','#ff9ec7','#ffe3ee','🌤️',['#86d98a','#5fc472','#43a35c'],'🌹🌿🌹🌷','🌸'],
+['কলার সৈকত','Banana Beach','#29b6f6','#b3ecff','☀️',['#ffe9a0','#f6d36e','#e5b94a'],'🌴🍌🌴🍌','🐦'],
+['সূর্যমুখী ক্ষেত','Sunflower Field','#ffb347','#ffe7a3','☀️',['#b2de6f','#8dc84c','#66ad3a'],'🌻🌻🌻🌻','🐝'],
+['রংধনু পাহাড়','Rainbow Hills','#7ec8ff','#e8f7ff','🌈',['#8ee38f','#63cc74','#40aa58'],'🍎🌳🍎🌳','☁️'],
+['ফলের বাগান','Fruit Orchard','#a0e0ff','#fff4c9','☀️',['#8fdc7c','#63c25e','#47a64a'],'🍊🌳🍎🌳','🍃'],
+['শাপলার পুকুর','Lily Pond','#7ad7c4','#d8fff3','☀️',['#5fd0e0','#34aec9','#1f8fb5'],'🪷🌿🪷🌿','🦋'],
+['চেরি ফুলের পাহাড়','Cherry Blossom Hills','#f8b4d9','#ffe9f4','☁️',['#ffc7de','#ffa4cb','#ea80b4'],'🌸🌳🌸🌳','🌸'],
+['ট্রপিক্যাল দ্বীপ','Tropical Island','#00c6ff','#a6f0ff','☀️',['#ffe9a0','#f1cd68','#4fc3d9'],'🥥🌴🍍🌴','🕊'],
+['স্ট্রবেরি মাঠ','Strawberry Field','#ffd1dc','#fff0f3','☀️',['#93e693','#63c970','#3fa954'],'🍓🍓🌿🍓','🦋'],
+['সন্ধ্যার বাগান','Sunset Garden','#ff7e5f','#feb47b','🌇',['#7a56a8','#583a8a','#3d2868'],'🌺🌳🌷🌳','🕊'],
+['কুয়াশা পাহাড়','Misty Mountains','#9fb4ff','#e0e8ff','🏔️',['#93a8d0','#7089b8','#566fa0'],'🌲🌲🌼🌲','☁️'],
+['শরতের বাগান','Autumn Orchard','#ffcc80','#fff3e0','🌤️',['#eaa955','#cf8a37','#ad6b25'],'🍎🍁🌳🍁','🍂'],
+['তারার বাগান','Starry Garden','#141a58','#4b3a8f','🌙',['#1f7a62','#17604f','#0f4a40'],'🌷🌸🌳🌷','✨'],
+['বরফের দেশ','Snow Land','#bfe9ff','#ffffff','🌥️',['#ffffff','#e6f3fc','#cfe6f6'],'🌲🌸🌲🌸','❄️'],
+['রসালো জঙ্গল','Juicy Jungle','#7bd88f','#d9ffe0','☀️',['#36a862','#228f50','#177542'],'🌴🥭🍌🌴','🦜'],
+['জাদুর বন','Magic Forest','#4a2f94','#a78bfa','🌙',['#3f3187','#2f2468','#221a50'],'🌺🍄🌳🌺','🦋'],
+['সোনালি ফসল','Golden Harvest','#ffe082','#fff8e1','☀️',['#f7cf55','#e2b03b','#c98f27'],'🍋🌾🌻🌾','🐝'],
+['মেঘের বাগান','Cloud Garden','#8ec5fc','#e0c3fc','🌈',['#fdfbff','#eadcff','#d4c1ff'],'🌸🌷🍇🌷','🎈'],
+['রাজকীয় বাগান','Royal Fruit Palace','#3a1c71','#ffaf7b','🏰',['#8658c0','#6a41a3','#4d2d82'],'🍇🌹🍎🌺','⭐']
+];
+const TX={
+bn:{title:'ফল ও ফুল কুইজ',choose:'লেভেল বেছে নাও',lv:'লেভেল',q:'প্রশ্ন',next:'পরের প্রশ্ন ➜',right:'ঠিক উত্তর হলো: ',cheer:['আবার ভালো করে দেখো, তুমি পারবে! 💪','পরেরবার ঠিক পারবে! 🌟','চলো আবার চেষ্টা করি! 😊'],sc:'ঠিক উত্তর',nl:'পরের লেভেল ➜',rp:'আবার খেলো 🔄',mp:'🗺️ ম্যাপ',m:['অসাধারণ! তুমি ফল-ফুলের জাদুকর! 🌟','খুব ভালো! আরও ভালো করতে আবার খেলতে পারো!'],tr:'আরেকবার চেষ্টা করো! পরের লেভেল খুলতে অন্তত ৫টা ঠিক করতে হবে। 💪',all:'অভিনন্দন! তুমি সব ২০টা লেভেল শেষ করেছ! তুমি চ্যাম্পিয়ন! 👑'},
+en:{title:'Fruit & Flower Quiz',choose:'Choose a level',lv:'Level',q:'Question',next:'Next ➜',right:'The right answer is: ',cheer:['Look again, you can do it! 💪','You will get it next time! 🌟','Let us try again! 😊'],sc:'Correct',nl:'Next level ➜',rp:'Play again 🔄',mp:'🗺️ Map',m:['Amazing! You are a fruit and flower wizard! 🌟','Very good! Play again to do even better!'],tr:'Try once more! You need at least 5 correct to open the next level. 💪',all:'Congratulations! You finished all 20 levels! You are a champion! 👑'}};
+const $=id=>document.getElementById(id);
+let L='bn',lv=0,qi=0,sc=0,Qs=[],order=[],ans=null,view='map',gid=0,fp=0,snd=true;
+let B=Array(20).fill(-1);try{const s=JSON.parse(localStorage.getItem('ffq20')||'null');if(Array.isArray(s)&&s.length==20)B=s}catch(e){}
+const save=()=>{try{localStorage.setItem('ffq20',JSON.stringify(B))}catch(e){}};
+const t=()=>TX[L],li=()=>L=='bn'?0:1,ok=n=>n==0||B[n-1]>=5;
+const num=n=>L=='bn'?String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]):String(n);
+const shuffle=a=>{for(let k=a.length-1;k>0;k--){const j=Math.random()*(k+1)|0;[a[k],a[j]]=[a[j],a[k]]}return a},sh=a=>shuffle(a.slice());
+shuffle(F);
+// ---------- sound ----------
+let AC;function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state=='suspended')AC.resume();return AC}
+function tone(f,s,d,ty,v){if(!snd||!ac())return;const o=AC.createOscillator(),g=AC.createGain();o.type=ty||'sine';o.frequency.value=f;const T=AC.currentTime+s;g.gain.setValueAtTime(0,T);g.gain.linearRampToValueAtTime(v||.2,T+.02);g.gain.exponentialRampToValueAtTime(.001,T+d);o.connect(g);g.connect(AC.destination);o.start(T);o.stop(T+d+.05)}
+function clap(){if(!snd||!ac())return;for(let k=0;k<6;k++){const len=AC.sampleRate*.08,b=AC.createBuffer(1,len,AC.sampleRate),d=b.getChannelData(0);for(let j=0;j<len;j++)d[j]=(Math.random()*2-1)*Math.pow(1-j/len,3);const s=AC.createBufferSource();s.buffer=b;const f=AC.createBiquadFilter();f.type='bandpass';f.frequency.value=1800;const g=AC.createGain();g.gain.value=.7;s.connect(f);f.connect(g);g.connect(AC.destination);s.start(AC.currentTime+k*.13+Math.random()*.03)}}
+const sStar=()=>[784,988,1319].forEach((f,k)=>tone(f,k*.09,.25,'triangle',.18));
+const sLv=()=>[523,659,784,1047,784,1047,1319].forEach((f,k)=>tone(f,k*.13,.3,'square',.1));
+const sOops=()=>[440,392].forEach((f,k)=>tone(f,k*.15,.3,'sine',.12));
+// ---------- effects ----------
+function confetti(){const c=['#ff5fa8','#ffd84a','#3ddc84','#29d3ff','#ff7a12','#b57bff'];for(let k=0;k<70;k++){const e=document.createElement('div');e.className='cf';e.style.left=Math.random()*100+'vw';e.style.background=c[k%6];document.body.appendChild(e);const a=e.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:`translate(${Math.random()*140-70}px,${innerHeight+40}px) rotate(${Math.random()*900}deg)`,opacity:.9}],{duration:1800+Math.random()*1800,delay:Math.random()*500,easing:'ease-in'});a.onfinish=()=>e.remove()}}
+function burst(){const r=$('big').getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,P=['🌸','✨','⭐','🌼','💛'];for(let k=0;k<12;k++){const e=document.createElement('div');e.className='fs';e.style.cssText+=`left:${cx-14}px;top:${cy-14}px;font-size:${16+Math.random()*14}px`;e.textContent=P[k%5];document.body.appendChild(e);const a=k/12*6.28,d=70+Math.random()*60;e.animate([{transform:'scale(.4)',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) rotate(${Math.random()*360}deg) scale(1.2)`,opacity:0}],{duration:1000,easing:'ease-out'}).onfinish=()=>e.remove()}}
+function flyStar(from){const r=from.getBoundingClientRect(),to=$('stc').getBoundingClientRect(),e=document.createElement('div');e.className='fs';e.textContent='⭐';e.style.left=r.left+r.width/2-14+'px';e.style.top=r.top+r.height/2-14+'px';document.body.appendChild(e);e.animate([{transform:'scale(.5)',opacity:1},{transform:'scale(1.8)',offset:.3},{transform:`translate(${to.left+20-r.left-r.width/2}px,${to.top+10-r.top-r.height/2}px) scale(.8)`,opacity:1}],{duration:900,easing:'ease-in-out'}).onfinish=()=>{e.remove();if(view=='q')$('n').textContent=num(sc);$('stc').animate([{transform:'scale(1.4)'},{transform:'scale(1)'}],300)}}
+function toast(s){const e=$('toast');e.textContent=s;e.animate([{opacity:0,transform:'translate(-50%,-10px)'},{opacity:1,transform:'translate(-50%,0)',offset:.15},{opacity:1,offset:.8},{opacity:0}],{duration:2400})}
+function beeTo(k){const it=$('row').children[k+1];if(it)$('bee').style.transform=`translateX(${it.offsetLeft+it.offsetWidth/2-12}px)`}
+// ---------- scenery ----------
+function scene(n){const [bn,en,c1,c2,sun,h,g,p]=S[n],FL='🦋🐝🐦🕊🦜🎈',fly=FL.includes(Array.from(p)[0]);const e=$('scn');e.style.background=`linear-gradient(${c1},${c2})`;e.classList.toggle('night',sun=='🌙');
+ let x=`<div class="sun">${sun}</div>`;
+ for(let k=0;k<3;k++)x+=`<span class="pt fy cd" style="top:${5+k*11}%;animation-duration:${55+k*20}s;animation-delay:-${k*22}s">☁️</span>`;
+ for(let k=0;k<9;k++){const d=8+Math.random()*10|0;x+=`<span class="pt ${fly?'fy':'dr'}" style="left:${fly?0:Math.random()*100}%;top:${fly?8+Math.random()*45:0}%;font-size:${14+Math.random()*14|0}px;animation-duration:${d}s;animation-delay:-${Math.random()*d}s">${p}</span>`}
+ x+=`<div class="hl" style="background:${h[0]};height:34vh"></div><div class="hl" style="background:${h[1]};height:24vh;left:-45%"></div><div class="hl" style="background:${h[2]};height:15vh;left:-10%"></div><div class="gr">${Array.from(g+g).map((c,k)=>`<span style="animation-delay:-${k*.7}s">${c}</span>`).join('')}</div>`;
+ e.innerHTML=x;e.animate([{opacity:0},{opacity:1}],700)}
+// ---------- question generator ----------
+function build(n){
+ const pool=I.slice(0,Math.min(24,10+n)),used=new Set(),hard=n>=8,nm=x=>[x[1],x[2]];
+ const take=c=>{let a=pool.filter(x=>!used.has(x)&&(!c||x[3]==c));if(!a.length)a=I.filter(x=>!used.has(x)&&(!c||x[3]==c));if(!a.length)a=I.filter(x=>!c||x[3]==c);const r=a[Math.random()*a.length|0];used.add(r);return r};
+ const oth=(a,k,same)=>{let c=pool.filter(x=>x!=a&&(!same||x[3]==a[3]));if(c.length<k)c=I.filter(x=>x!=a&&(!same||x[3]==a[3]));return sh(c).slice(0,k)};
+ const opp=(c,k)=>{let a=pool.filter(x=>x[3]!=c);if(a.length<k)a=I.filter(x=>x[3]!=c);return sh(a).slice(0,k)};
+ const al=n<3?['id']:n<6?['id','id','rev']:['id','rev','cat','odd'];
+ const ty=[...Array(10)].map(()=>al[Math.random()*al.length|0]);
+ sh([...Array(10).keys()]).slice(0,n<9?0:n<14?2:3).forEach(p=>ty[p]='fact');ty[0]='id';
+ return ty.map(k=>{let r;
+  if(k=='id'){const a=take(),d=oth(a,3,hard);r={e:a[0],q:n<3?['এটা কী?','What is this?']:a[3]=='f'?['এটা কোন ফল?','Which fruit is this?']:['এটা কোন ফুল?','Which flower is this?'],o:[a,...d].map(x=>({t:nm(x)}))}}
+  else if(k=='rev'){const a=take(),d=oth(a,3,hard);r={e:'🔎',q:[`কোনটি ${a[1]}?`,`Which one is ${a[2]}?`],o:[a,...d].map(x=>({e:x[0],t:nm(x)}))}}
+  else if(k=='cat'){const a=take(),d=opp(a[3],3);r={e:'🤔',q:a[3]=='w'?['নিচের কোনটি ফুল?','Which one is a flower?']:['নিচের কোনটি ফল?','Which one is a fruit?'],o:[a,...d].map(x=>({t:nm(x)}))}}
+  else if(k=='odd'){const c=Math.random()<.5?'f':'w',a=take(c=='f'?'w':'f'),d=sh(pool.filter(x=>x[3]==c)).slice(0,3);r={e:'🕵️',q:c=='f'?['কোনটি ফল নয়?','Which one is NOT a fruit?']:['কোনটি ফুল নয়?','Which one is NOT a flower?'],o:[a,...d].map(x=>({e:x[0],t:nm(x),s:1}))}}
+  else{const f=F[fp++%F.length];r={e:f[0],q:f[1].split('|'),o:f.slice(2).map(s=>({t:s.split('|')}))}}
+  r.an=Math.random()*5|0;return r})}
+// ---------- screens ----------
+function chrome(){const T=t(),m=view=='map';$('lang').textContent=L=='bn'?'EN':'বাং';document.documentElement.lang=L;$('home').style.visibility=m?'hidden':'visible';
+ $('mid').textContent=m?T.title:`${T.lv} ${num(lv+1)} · ${T.q} ${num(Math.min(qi+1,10))}/${num(10)}`;
+ $('n').textContent=num(m?B.reduce((a,b)=>a+Math.max(b,0),0):sc);
+ if(!m){[...$('row').querySelectorAll('.it')].forEach((e,k)=>e.className='it'+(k<qi?' done':k==qi&&view=='q'?' cur':''));beeTo(Math.min(qi,9))}}
+function showMap(){gid++;view='map';$('ov').classList.remove('show');$('alien').classList.remove('show');$('mapv').style.display='flex';$('game').style.display='none';let h=0;while(h<19&&ok(h+1))h++;scene(h);chrome();drawGrid()}
+function drawGrid(){$('mt').textContent=t().choose;const g=$('grid');g.innerHTML='';let first=-1;for(let n=0;n<20;n++)if(ok(n)&&B[n]<5&&first<0)first=n;
+ for(let n=0;n<20;n++){const b=document.createElement('button'),u=ok(n),r=B[n]>=9?3:B[n]>=7?2:B[n]>=5?1:0;b.className='lb'+(u?'':' lk')+(n==first?' nx':'');
+  b.innerHTML=u?`<span class="le">${Array.from(S[n][6])[0]}</span><b>${num(n+1)}</b><small>${'⭐'.repeat(r)}${'☆'.repeat(3-r)}</small>`:`<span class="le">🔒</span><b>${num(n+1)}</b>`;
+  b.onclick=()=>{if(u){ac();startLevel(n)}else b.animate([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],300)};g.appendChild(b)}}
+function startLevel(n){gid++;lv=n;qi=0;sc=0;Qs=build(n);view='q';scene(n);$('ov').classList.remove('show');$('alien').classList.remove('show');$('mapv').style.display='none';$('game').style.display='flex';
+ [...$('row').querySelectorAll('.it')].forEach(e=>e.remove());const pk=sh(I).slice(0,10);pk.forEach((x,k)=>{const d=document.createElement('div');d.className='it';d.textContent=x[0];d.style.setProperty('--d',-k*.3+'s');$('row').appendChild(d)});
+ toast(`${t().lv} ${num(n+1)} · ${S[n][li()]}`);newQ();setTimeout(()=>beeTo(0),80)}
+function newQ(){order=shuffle([0,1,2,3]);ans=null;$('alien').classList.remove('show');draw(true)}
+function draw(anim){const q=Qs[qi],l=li();chrome();$('big').textContent=q.e;$('big').className='a'+q.an;$('qt').textContent=q.q[l];$('nx').textContent=t().next;
+ if(anim)['bigw','qt','opts'].forEach(x=>{$(x).classList.remove('slide');void $(x).offsetWidth;$(x).classList.add('slide')});
+ const O=$('opts');O.innerHTML='';
+ order.forEach((k,j)=>{const o=q.o[k],b=document.createElement('button');b.className='opt';
+  if(o.e)b.innerHTML=`<span class="oe" style="animation-delay:${-j*.5}s">${o.e}</span>`+(o.s?`<small>${o.t[l]}</small>`:'');else b.textContent=o.t[l];
+  b.onclick=()=>pick(k,b);if(ans){b.disabled=true;b.classList.add(k==0?'right':'dim')}O.appendChild(b)});
+ $('card').classList.toggle('ok',!!ans&&ans.ok);if(ans&&!ans.ok){say();$('alien').classList.add('show')}}
+function say(){const o=Qs[qi].o[0],c=t().cheer;$('say').textContent=t().right+(o.e?o.e+' ':'')+o.t[li()]+'। '+c[(qi+lv)%3]}
+function pick(k,btn){if(ans)return;ac();const ok1=k==0,g0=gid;ans={ok:ok1};const bs=[...$('opts').children];bs.forEach(b=>b.disabled=true);
+ if(ok1){sc++;btn.classList.add('right');bs.forEach(b=>{if(b!=btn)b.classList.add('dim')});$('card').classList.add('ok');$('big').className='yay';burst();clap();setTimeout(sStar,250);flyStar(btn);
+  const it=$('row').children[qi+1];if(it)it.className='it done';beeTo(Math.min(qi+1,9));setTimeout(()=>{if(g0==gid)adv()},1800)}
+ else{sOops();$('big').className='no';bs.forEach((b,j)=>b.classList.add(order[j]==0?'right':'dim'));setTimeout(()=>{if(g0==gid){say();$('alien').classList.add('show')}},500)}}
+function adv(){$('alien').classList.remove('show');qi++;if(qi>=10)finish();else newQ()}
+$('nx').onclick=adv;
+function finish(){view='res';B[lv]=Math.max(B[lv],sc);save();chrome();resUI();confetti();sLv()}
+function resUI(){const T=t(),r=sc>=9?3:sc>=7?2:sc>=5?1:0,pass=sc>=5,last=lv==19;chrome();
+ $('obox').innerHTML=`<div class="tro">${last&&pass?'🏆':pass?'🎉':'🌱'}</div><div class="h1">${T.lv} ${num(lv+1)}</div><div class="st">${[0,1,2].map(k=>`<span class="${k<r?'on':''}" style="animation-delay:${k*.3}s">⭐</span>`).join('')}</div><p>${T.sc}: <span style="color:#ffd84a">${num(sc)}/${num(10)}</span></p><p>${pass?(last?T.all:T.m[sc>=9?0:1]):T.tr}</p>${pass&&!last?`<button class="go" id="b1">${T.nl}</button>`:''}<button class="go sec" id="b2">${T.rp}</button><button class="go sec" id="b3">${T.mp}</button>`;
+ $('ov').classList.add('show');if($('b1'))$('b1').onclick=()=>startLevel(lv+1);$('b2').onclick=()=>startLevel(lv);$('b3').onclick=showMap}
+$('home').onclick=showMap;
+$('lang').onclick=()=>{L=L=='bn'?'en':'bn';chrome();if(view=='map')drawGrid();else if(view=='res')resUI();else draw(false)};
+$('snd').onclick=()=>{snd=!snd;$('snd').textContent=snd?'🔊':'🔇';if(snd){ac();tone(880,0,.15)}};
+addEventListener('resize',()=>{if(view!='map')beeTo(Math.min(qi,9))});
+showMap();
+</script></body></html>
